@@ -1,0 +1,53 @@
+# Sample trusted medical database for RAG (Retrieval-Augmented Generation)
+# This is a simple JSON file with standard lab test reference ranges and explanations.
+# You can expand this as needed for more comprehensive coverage.
+[
+    {
+        "test_name": "Total Cholesterol",
+        "normal_range": "< 200 mg/dL",
+        "explanation": "Total cholesterol measures the overall amount of cholesterol in your blood. High levels increase the risk of heart disease.",
+        "source": "https://www.cdc.gov/cholesterol/ldl_hdl.htm"
+    },
+    {
+        "test_name": "Fasting Glucose",
+        "normal_range": "70-99 mg/dL",
+        "explanation": "Fasting glucose measures blood sugar after an overnight fast. High levels may indicate diabetes or prediabetes.",
+        "source": "https://www.cdc.gov/diabetes/basics/getting-tested.html"
+    },
+    {
+        "test_name": "Hemoglobin",
+        "normal_range": "13.8-17.2 g/dL (male), 12.1-15.1 g/dL (female)",
+        "explanation": "Hemoglobin is a protein in red blood cells that carries oxygen. Low levels may indicate anemia.",
+        "source": "https://medlineplus.gov/lab-tests/hemoglobin-test/"
+    },
+    {
+        "test_name": "HDL Cholesterol",
+        "normal_range": "> 40 mg/dL (male), > 50 mg/dL (female)",
+        "explanation": "HDL is 'good' cholesterol. Higher levels are better and help reduce heart disease risk.",
+        "source": "https://www.cdc.gov/cholesterol/ldl_hdl.htm"
+    },
+    {
+        "test_name": "LDL Cholesterol",
+        "normal_range": "< 100 mg/dL",
+        "explanation": "LDL is 'bad' cholesterol. High levels increase the risk of heart disease and stroke.",
+        "source": "https://www.cdc.gov/cholesterol/ldl_hdl.htm"
+    },
+    {
+        "test_name": "Triglycerides",
+        "normal_range": "< 150 mg/dL",
+        "explanation": "Triglycerides are a type of fat in the blood. High levels can increase the risk of heart disease.",
+        "source": "https://www.cdc.gov/cholesterol/triglycerides.htm"
+    },
+    {
+        "test_name": "White Blood Cell Count",
+        "normal_range": "4,500-11,000 cells/mcL",
+        "explanation": "WBC count measures immune cells. High or low counts may indicate infection, inflammation, or other conditions.",
+        "source": "https://medlineplus.gov/lab-tests/white-blood-cell-wbc-count/"
+    },
+    {
+        "test_name": "Platelet Count",
+        "normal_range": "150,000-450,000 platelets/mcL",
+        "explanation": "Platelets help with blood clotting. Low or high counts can indicate bleeding disorders or other medical issues.",
+        "source": "https://medlineplus.gov/lab-tests/platelet-count/"
+    }
+]

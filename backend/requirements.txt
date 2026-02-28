@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+pdfplumber
+langchain
+langchain-core
+langchain-community
+langchain-openai
+python-dotenv

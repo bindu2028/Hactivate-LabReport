@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitality | Lab Report Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+<body>
+    <div class="language-switcher" style="position:absolute;top:1rem;right:2rem;z-index:10;">
+        <select id="language-select" style="padding:0.4rem 1rem;border-radius:8px;font-size:1rem;">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+        </select>
+    </div>
+    <div class="app-container">
+        <!-- Sidebar or Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i data-lucide="activity"></i>
+                <span>Vitality Analyst</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" id="nav-analyze"><i data-lucide="file-search"></i> <span
+                                data-i18n="nav_analyze">Analyze Report</span></a>
+                    </li>
+                    <li><a href="#" id="nav-insights"><i data-lucide="pie-chart"></i> <span
+                                data-i18n="nav_insights">Health Insights</span></a></li>
+                    <li><a href="#" id="nav-export"><i data-lucide="download"></i> <span data-i18n="nav_export">Export
+                                PDF summary</span></a></li>
+                    <li><a href="#" id="nav-consult"><i data-lucide="user-plus"></i> <span data-i18n="nav_consult">Find
+                                a Doctor</span></a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- View: Analyze -->
+            <div id="view-analyze" class="view-section active">
+                <div class="hero-section">
+                    <h1><span data-i18n="hero_title_1">Understand your health,</span> <br><span class="highlight"
+                            data-i18n="hero_title_2">stress-free.</span></h1>
+                    <p data-i18n="hero_desc">Upload your lab report PDF to get a clear, human-friendly summary of your
+                        diagnostic data based
+                        on
+                        standard medical benchmarks.</p>
+                </div>
+
+                <div class="upload-container" id="upload-container">
+                    <input type="file" id="file-input" accept="application/pdf" hidden>
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="icon-wrap">
+                            <i data-lucide="upload-cloud"></i>
+                        </div>
+                        <h3 data-i18n="upload_title">Drag & Drop your Lab Report</h3>
+                        <p><span data-i18n="upload_desc_1">or</span> <span class="browse-link"
+                                data-i18n="upload_desc_2">browse your files</span> <span data-i18n="upload_desc_3">(PDF
+                                only)</span></p>
+                    </div>
+                </div>
+
+                <div class="loader-container hidden" id="loader">
+                    <div class="spinner"></div>
+                    <p data-i18n="analyzing">Analyzing diagnostic data...</p>
+                </div>
+
+                <div class="results-container hidden" id="results">
+                    <!-- Result Content Injected Here -->
+                </div>
+            </div>
+
+            <!-- View: Insights -->
+            <div id="view-insights" class="view-section hidden">
+                <div class="hero-section">
+                    <h1><span data-i18n="insights_title_1">Your</span> <span class="highlight"
+                            data-i18n="insights_title_2">Health Insights</span></h1>
+                    <p data-i18n="insights_desc">Track your wellness journey with detailed analytics and historical data
+                        over time.</p>
+                </div>
+                <div id="insights-content" class="metrics-grid" style="display:none;"></div>
+                <div id="insights-empty" style="text-align:center; color:var(--text-muted); margin-top:2rem;">
+                    <p data-i18n="insights_empty">No health insights available. Please analyze a lab report first.</p>
+                </div>
+            </div>
+
+            <!-- View: Consult -->
+            <div id="view-consult" class="view-section hidden">
+                <div class="hero-section">
+                    <h1><span data-i18n="consult_title_1">Find a</span> <span class="highlight"
+                            data-i18n="consult_title_2">Specialist</span></h1>
+                    <p data-i18n="consult_desc">Based on your latest lab results, we recommend consulting with these
+                        top-rated specialists near
+                        you.</p>
+                </div>
+                <div class="metrics-grid" style="grid-template-columns: 1fr; gap: 1.5rem;">
+                    <div class="metric-item">
+                        <div class="metric-header">
+                            <span class="metric-name">Dr. Sarah Jenkins <span
+                                    style="font-weight:normal; font-size:0.9em">(4.9 ⭐)</span></span>
+                            <span class="status-badge"
+                                style="background:#e0e7ff; color:var(--primary-color)">Cardiologist</span>
+                        </div>
+                        <div class="metric-explanation" data-i18n="dr_smith_desc">Expert in managing cholesterol and
+                            cardiovascular health.</div>
+                        <button class="book-btn" data-i18n="book_apt">Book Appointment</button>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-header">
+                            <span class="metric-name">Dr. Michael Chen <span
+                                    style="font-weight:normal; font-size:0.9em">(4.8 ⭐)</span></span>
+                            <span class="status-badge"
+                                style="background:#e0e7ff; color:var(--primary-color)">Endocrinologist</span>
+                        </div>
+                        <div class="metric-explanation" data-i18n="dr_lee_desc">Specializes in diabetes management and
+                            metabolic disorders.</div>
+                        <button class="book-btn" data-i18n="book_apt">Book Appointment</button>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-header">
+                            <span class="metric-name">Dr. Emily Rodriguez <span
+                                    style="font-weight:normal; font-size:0.9em">(5.0 ⭐)</span></span>
+                            <span class="status-badge" style="background:#e0e7ff; color:var(--primary-color)">General
+                                Practitioner</span>
+                        </div>
+                        <div class="metric-explanation">For your regular health checkups and general wellness plan.
+                        </div>
+                        <button class="book-btn">Book Appointment</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

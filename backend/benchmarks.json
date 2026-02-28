@@ -1,0 +1,26 @@
+{
+  "hemoglobin": {
+    "min": 13.8,
+    "max": 17.2,
+    "unit": "g/dL",
+    "description": "Hemoglobin is a protein in your red blood cells that carries oxygen to your body's organs and tissues."
+  },
+  "glucose": {
+    "min": 70,
+    "max": 99,
+    "unit": "mg/dL",
+    "description": "Fasting blood sugar. High levels may indicate prediabetes or diabetes."
+  },
+  "cholesterol": {
+    "min": 0,
+    "max": 199,
+    "unit": "mg/dL",
+    "description": "Total cholesterol. High levels can increase your risk of heart disease."
+  },
+  "white_blood_cells": {
+    "min": 4.5,
+    "max": 11.0,
+    "unit": "10^9/L",
+    "description": "White blood cells help fight infection."
+  }
+}
